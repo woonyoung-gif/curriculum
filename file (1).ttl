@@ -1,0 +1,140 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/kr-achievement/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Shape: AchievementStandard
+#################################################################
+ex:AchievementStandardShape a sh:NodeShape ;
+  sh:targetClass ex:AchievementStandard ;
+
+  sh:property [
+    sh:path dcterms:identifier ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path skos:prefLabel ;
+    sh:datatype rdf:langString ;
+    sh:minCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path schema:isPartOf ;
+    sh:class ex:Course ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+
+  # 기존 단순 링크 매칭(있으면 반드시 LearningResource여야 함)
+  sh:property [
+    sh:path ex:matchedResource ;
+    sh:class schema:LearningResource ;
+    sh:minCount 0 ;
+  ] ;
+
+  # 확장 정렬 레코드(있으면 Alignment여야 함)
+  sh:property [
+    sh:path ex:hasAlignment ;
+    sh:class ex:Alignment ;
+    sh:minCount 0 ;
+  ] ;
+
+  # 추천용 개념(선택)
+  sh:property [
+    sh:path ex:hasConcept ;
+    sh:class skos:Concept ;
+    sh:minCount 0 ;
+  ] .
+
+#################################################################
+# Shape: Course
+#################################################################
+ex:CourseShape a sh:NodeShape ;
+  sh:targetClass ex:Course ;
+  sh:property [
+    sh:path schema:name ;
+    sh:datatype rdf:langString ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path schema:educationalLevel ;
+    sh:datatype rdf:langString ;
+    sh:minCount 1 ;
+  ] .
+
+#################################################################
+# Shape: LearningResource
+#################################################################
+ex:LearningResourceShape a sh:NodeShape ;
+  sh:targetClass schema:LearningResource ;
+
+  sh:property [
+    sh:path schema:name ;
+    sh:datatype rdf:langString ;
+    sh:minCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path schema:url ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+
+  # provider: 문자열 또는 Organization IRI 둘 다 허용(점진 전환)
+  sh:property [
+    sh:path schema:provider ;
+    sh:minCount 0 ;
+  ] .
+
+#################################################################
+# Shape: Alignment (reified match)
+#################################################################
+ex:AlignmentShape a sh:NodeShape ;
+  sh:targetClass ex:Alignment ;
+
+  sh:property [
+    sh:path ex:alignsStandard ;
+    sh:class ex:AchievementStandard ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path ex:alignsResource ;
+    sh:class schema:LearningResource ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path ex:matchScore ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+  ] ;
+
+  sh:property [
+    sh:path ex:matchConfidence ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+  ] ;
+
+  sh:property [
+    sh:path ex:matchType ;
+    sh:datatype xsd:string ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+  ] ;
+
+  sh:property [
+    sh:path dcterms:created ;
+    sh:datatype xsd:date ;
+    sh:minCount 0 ; sh:maxCount 1 ;
+  ] .

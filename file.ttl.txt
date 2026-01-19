@@ -1,0 +1,89 @@
+@prefix ex: <https://example.org/kr-achievement/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Core classes
+#################################################################
+ex:AchievementStandard a schema:Class ; skos:prefLabel "성취기준"@ko .
+ex:Course a schema:Class ; skos:prefLabel "교과"@ko .
+ex:Alignment a schema:Class ; skos:prefLabel "성취기준-자료 정렬(매칭) 레코드"@ko .
+ex:Organization a schema:Class ; skos:prefLabel "기관"@ko .
+ex:Rubric a schema:Class ; skos:prefLabel "추천/평가 기준(루브릭)"@ko .
+
+#################################################################
+# Properties (minimal set)
+#################################################################
+# 기존 property는 유지
+ex:matchedResource a schema:Property ; skos:prefLabel "매칭 자료(간단 링크)"@ko .
+
+# 확장: 정렬 레코드 기반 추천용
+ex:hasAlignment a schema:Property ; skos:prefLabel "정렬 레코드"@ko .
+ex:alignsStandard a schema:Property ; skos:prefLabel "대상 성취기준"@ko .
+ex:alignsResource a schema:Property ; skos:prefLabel "대상 자료"@ko .
+
+# 점수/근거/유형
+ex:matchScore a schema:Property ; skos:prefLabel "매칭 점수(0~1)"@ko .
+ex:matchConfidence a schema:Property ; skos:prefLabel "신뢰도(0~1)"@ko .
+ex:matchType a schema:Property ; skos:prefLabel "매칭 유형"@ko . # e.g., "lessonPlan", "background", "activity", "assessment"
+ex:evidenceText a schema:Property ; skos:prefLabel "매칭 근거(텍스트)"@ko .
+ex:evidenceConcept a schema:Property ; skos:prefLabel "매칭 근거(개념)"@ko .
+
+# 개념 연결(검색/유사도/임베딩 핵심)
+ex:hasConcept a schema:Property ; skos:prefLabel "관련 개념"@ko .
+
+#################################################################
+# Optional but highly useful metadata fields
+#################################################################
+ex:timeRequiredMinutes a schema:Property ; skos:prefLabel "소요 시간(분)"@ko .
+ex:activityType a schema:Property ; skos:prefLabel "활동 유형"@ko .  # 실험/탐구/토의/읽기/프로젝트...
+ex:resourceFormat a schema:Property ; skos:prefLabel "자료 형식"@ko .  # PDF/HTML/Video/Interactive...
+ex:accessCost a schema:Property ; skos:prefLabel "비용"@ko .         # free/paid/mixed
+ex:licenseUrl a schema:Property ; skos:prefLabel "라이선스 URL"@ko .
+ex:publishedOn a schema:Property ; skos:prefLabel "발행일"@ko .
+
+#################################################################
+# Concept scheme (keywords)
+#################################################################
+ex:conceptScheme_kr_curriculum a skos:ConceptScheme ;
+  skos:prefLabel "성취기준 추천용 개념 체계(초안)"@ko .
+
+# 예시 개념(원하는 만큼 확장)
+ex:concept_force a skos:Concept ;
+  skos:inScheme ex:conceptScheme_kr_curriculum ;
+  skos:prefLabel "힘"@ko .
+
+ex:concept_lever a skos:Concept ;
+  skos:inScheme ex:conceptScheme_kr_curriculum ;
+  skos:prefLabel "지레"@ko ;
+  skos:broader ex:concept_force .
+
+#################################################################
+# Provider normalization (권장)
+#################################################################
+# 기존에는 schema:provider를 문자열로 두셨는데,
+# 기관을 리소스로도 만들면 집계/필터/링킹이 쉬워집니다.
+ex:org_keris a ex:Organization ;
+  schema:name "KERIS(한국교육학술정보원)"@ko ;
+  schema:url <https://www.keris.or.kr/> .
+
+# LearningResource에 연결(권장): schema:provider ex:org_keris (리터럴 대신 IRI)
+# 기존 리터럴도 병행 가능(점진적 마이그레이션)
+
+#################################################################
+# Alignment record example (reification)
+#################################################################
+# 예: 4과01-04(지레/빗면) ↔ SMART 과학관 자료 매칭
+ex:align_4kwa01_04_smart3909 a ex:Alignment ;
+  ex:alignsStandard ex:std_4kwa01_04 ;
+  ex:alignsResource ex:res_smart_science_ex3909 ;
+  ex:matchType "activity" ;
+  ex:matchScore 0.82 ;
+  ex:matchConfidence 0.70 ;
+  ex:evidenceConcept ex:concept_lever ;
+  ex:evidenceText "지레/빗면 관련 전시·학습자료로, 도구 사용에 따른 힘의 크기 변화 탐구 활동에 활용 가능"@ko ;
+  dcterms:created "2026-01-19"^^xsd:date ;
+  prov:wasAttributedTo ex:org_keris .

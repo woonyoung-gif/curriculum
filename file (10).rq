@@ -1,0 +1,19 @@
+SELECT ?stdId ?resName ?url ?score ?conf ?type ?eText ?conceptLabel
+WHERE {
+  ?align a ex:Alignment ;
+         ex:alignsStandard ?std ;
+         ex:alignsResource ?res .
+  ?std dcterms:identifier ?stdId .
+  ?res schema:name ?resName ; schema:url ?url .
+  OPTIONAL { ?align ex:matchScore ?score }
+  OPTIONAL { ?align ex:matchConfidence ?conf }
+  OPTIONAL { ?align ex:matchType ?type }
+  OPTIONAL { ?align ex:evidenceText ?eText }
+  OPTIONAL {
+    ?align ex:evidenceConcept ?c .
+    ?c skos:prefLabel ?conceptLabel .
+    FILTER(LANG(?conceptLabel)="ko")
+  }
+  FILTER(?stdId = "4과01-04")
+}
+ORDER BY DESC(?score)

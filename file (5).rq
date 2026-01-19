@@ -1,0 +1,9 @@
+SELECT ?stdId ?label
+WHERE {
+  ?std a ex:AchievementStandard ;
+       dcterms:identifier ?stdId ;
+       skos:prefLabel ?label .
+  FILTER NOT EXISTS { ?std ex:matchedResource ?r . }
+  FILTER NOT EXISTS { ?std ex:hasAlignment ?a . }
+}
+ORDER BY ?stdId

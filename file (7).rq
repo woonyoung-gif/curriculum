@@ -1,0 +1,11 @@
+SELECT ?stdId ?label
+WHERE {
+  ?std a ex:AchievementStandard ;
+       dcterms:identifier ?stdId ;
+       skos:prefLabel ?label ;
+       ex:hasConcept ?c .
+  ?c skos:prefLabel ?cLabel .
+  FILTER(LANG(?cLabel)="ko")
+  FILTER(CONTAINS(?cLabel, "지레"))
+}
+ORDER BY ?stdId

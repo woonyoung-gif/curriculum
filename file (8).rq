@@ -1,0 +1,9 @@
+SELECT ?stdId1 ?stdId2 (COUNT(DISTINCT ?c) AS ?sharedConcepts)
+WHERE {
+  ?s1 a ex:AchievementStandard ; dcterms:identifier ?stdId1 ; ex:hasConcept ?c .
+  ?s2 a ex:AchievementStandard ; dcterms:identifier ?stdId2 ; ex:hasConcept ?c .
+  FILTER(?s1 != ?s2)
+}
+GROUP BY ?stdId1 ?stdId2
+HAVING(COUNT(DISTINCT ?c) >= 2)
+ORDER BY DESC(?sharedConcepts) ?stdId1 ?stdId2

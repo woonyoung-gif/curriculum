@@ -1,0 +1,14 @@
+SELECT ?stdId ?label ?resName ?url ?score
+WHERE {
+  ?align a ex:Alignment ;
+         ex:alignsStandard ?std ;
+         ex:alignsResource ?res ;
+         ex:matchScore ?score .
+  ?std dcterms:identifier ?stdId ;
+       skos:prefLabel ?label .
+  ?res schema:name ?resName ;
+       schema:url ?url .
+  FILTER(?stdId = "4과01-04")
+}
+ORDER BY DESC(?score)
+LIMIT 5

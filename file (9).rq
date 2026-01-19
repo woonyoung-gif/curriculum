@@ -1,0 +1,9 @@
+SELECT ?provider (COUNT(DISTINCT ?res) AS ?resourceCount)
+WHERE {
+  ?std a ex:AchievementStandard ;
+       schema:isPartOf ex:course_ms_korean_reading ;
+       ex:matchedResource ?res .
+  ?res schema:provider ?provider .
+}
+GROUP BY ?provider
+ORDER BY DESC(?resourceCount)

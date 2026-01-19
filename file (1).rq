@@ -1,0 +1,9 @@
+SELECT ?courseName ?stdId ?label
+WHERE {
+  ?std a ex:AchievementStandard ;
+       dcterms:identifier ?stdId ;
+       skos:prefLabel ?label ;
+       schema:isPartOf ?course .
+  ?course schema:name ?courseName .
+}
+ORDER BY ?courseName ?stdId

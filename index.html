@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>교육과정 자료 매칭 시스템 - 교사를 위한 스마트 검색</title>
+    <meta name="description" content="성취기준에 맞는 교육 자료를 AI 챗봇과 함께 찾아보세요">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📚</div>
+                    <div class="logo-text">
+                        <h1>교육과정 자료 매칭</h1>
+                        <p>성취기준 기반 스마트 검색 시스템</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalStandards">0</span>
+                        <span class="stat-label">성취기준</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalResources">0</span>
+                        <span class="stat-label">학습자료</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <h2>🔍 성취기준 검색</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="성취기준 코드 또는 내용을 입력하세요 (예: 4과01-01, 힘과 우리 생활)">
+                        <button id="searchBtn" class="btn-primary">검색</button>
+                    </div>
+                    <div class="filter-chips">
+                        <button class="chip active" data-course="all">전체</button>
+                        <button class="chip" data-course="초등 과학(3~4학년)">초등 과학</button>
+                        <button class="chip" data-course="중학교 일반사회">중학교 일반사회</button>
+                        <button class="chip" data-course="중학교 국어(읽기)">중학교 국어</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="results-grid">
+                    <!-- Standards List -->
+                    <div class="standards-panel">
+                        <div class="panel-header">
+                            <h3>📋 성취기준 목록</h3>
+                            <span class="count-badge" id="standardsCount">0</span>
+                        </div>
+                        <div class="standards-list" id="standardsList">
+                            <!-- Standards will be dynamically loaded -->
+                        </div>
+                    </div>
+
+                    <!-- Resources Panel -->
+                    <div class="resources-panel">
+                        <div class="panel-header">
+                            <h3>🎯 매칭된 학습 자료</h3>
+                            <span class="count-badge" id="resourcesCount">0</span>
+                        </div>
+                        <div class="resources-list" id="resourcesList">
+                            <div class="empty-state">
+                                <div class="empty-icon">✨</div>
+                                <h3
+                                    style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.2rem; font-weight: 600;">
+                                    학습 자료 매칭 시스템</h3>
+                                <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                                    왼쪽 패널에서 <strong style="color: var(--primary-color);">성취기준을 클릭</strong>하시면<br>
+                                    해당 성취기준에 <strong style="color: var(--success-color);">최적화된 학습 자료</strong>를<br>
+                                    자동으로 매칭하여 보여드립니다
+                                </p>
+                                <div
+                                    style="margin-top: 1.5rem; padding: 1rem; background: var(--glass-bg); border-radius: 12px; border: 1px solid var(--glass-border);">
+                                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+                                        💡 <em>국가교육과정정보센터, 에듀넷 등<br>신뢰할 수 있는 공공기관 자료를 제공합니다</em>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section class="chatbot-section">
+                <button class="chatbot-toggle" id="chatbotToggle">
+                    <span class="chat-icon">💬</span>
+                    <span class="chat-text">AI 자료 추천 챗봇</span>
+                </button>
+
+                <div class="chatbot-container" id="chatbotContainer">
+                    <div class="chatbot-header">
+                        <div class="chatbot-title">
+                            <span class="bot-avatar">🤖</span>
+                            <div>
+                                <h4>AI 자료 추천 도우미</h4>
+                                <p class="bot-status">온라인</p>
+                            </div>
+                        </div>
+                        <button class="chatbot-close" id="chatbotClose">✕</button>
+                    </div>
+
+                    <div class="chatbot-messages" id="chatbotMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>안녕하세요! 교육과정 자료 추천 도우미입니다. 😊</p>
+                                <p>어떤 성취기준에 대한 자료를 찾으시나요?</p>
+                                <div class="quick-replies">
+                                    <button class="quick-reply" data-query="초등 과학 자료 추천해줘">초등 과학</button>
+                                    <button class="quick-reply" data-query="중학교 일반사회 자료 찾아줘">중학교 사회</button>
+                                    <button class="quick-reply" data-query="국어 읽기 자료 알려줘">국어 읽기</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chatbot-input">
+                        <input type="text" id="chatInput" placeholder="메시지를 입력하세요...">
+                        <button id="chatSend" class="btn-send">
+                            <span>➤</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 교육과정 자료 매칭 시스템 | 성취기준 기반 학습자료 검색</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

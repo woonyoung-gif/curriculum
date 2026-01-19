@@ -1,0 +1,11 @@
+SELECT DISTINCT ?stdId ?label ?resName
+WHERE {
+  ?std a ex:AchievementStandard ;
+       dcterms:identifier ?stdId ;
+       skos:prefLabel ?label ;
+       ex:matchedResource ?res .
+  ?res schema:name ?resName ;
+       schema:provider ?provider .
+  FILTER(CONTAINS(STR(?provider), "경기도교육청"))
+}
+ORDER BY ?stdId

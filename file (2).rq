@@ -1,0 +1,9 @@
+SELECT ?stdId ?resName ?url
+WHERE {
+  ?std a ex:AchievementStandard ;
+       dcterms:identifier ?stdId ;
+       ex:matchedResource ?res .
+  ?res schema:name ?resName ;
+       schema:url ?url .
+  FILTER(?stdId = "4과01-04")
+}

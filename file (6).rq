@@ -1,0 +1,8 @@
+SELECT ?res ?resName (COUNT(DISTINCT ?std) AS ?stdCount)
+WHERE {
+  ?std a ex:AchievementStandard ;
+       ex:matchedResource ?res .
+  ?res schema:name ?resName .
+}
+GROUP BY ?res ?resName
+ORDER BY DESC(?stdCount) ?resName
