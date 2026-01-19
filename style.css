@@ -399,6 +399,15 @@ body::after {
 .panel-header h3 {
     font-size: 1.25rem;
     font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.panel-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin: 0;
+    font-style: italic;
 }
 
 .count-badge {
@@ -407,6 +416,7 @@ body::after {
     border-radius: var(--radius-lg);
     font-size: 0.85rem;
     font-weight: 600;
+    flex-shrink: 0;
 }
 
 /* ===== Standards List ===== */
